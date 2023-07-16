@@ -1,0 +1,12 @@
+Welcome to the WeBWorKChemistry wiki!
+
+# Folder structure
+
+- Everything will be in one repo.  
+- The root folder will contain at least two subfolders: Macros and ProblemLibrary
+
+Organizing this will allow this repo to be cloned into a WeBWorK installation (usually in the libraries folder).
+You can then modify `localOverrides.conf` to point to the library and macros to their respective locations.  
+
+The folder, ProblemLibrary, cannot be a root folder because all of the git files will show up in the Library Browser
+of WeBWorK, greatly confusing non-programmer users.
