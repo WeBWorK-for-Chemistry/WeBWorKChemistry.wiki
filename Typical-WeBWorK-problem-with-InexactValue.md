@@ -57,17 +57,17 @@ Everything is the same **except** how we create the InexactValue.  We're going t
 # Create a random value
 # First value is the minimum, second is the maximum, third is the smallest step between those two... 
 # The following creates a random value between 2 and 3 that varies by the hundredths place. i.e. 2.00, 2.01, ... , 2.99, 3.00
-
+```
 $massNumber = random(2, 3, 0.01);
-
+```
 # Next, since massNumber is a number, not a string, it will output 2.00 as 2 only.  This is bad.  Let's force it to output those extra places.
 # sprintf is used for that.
 # %.2f means output a fixed decimal number with 2 decimal places
-
+```
 $massString = sprintf('%.2f', $massNumber);
-
+```
 # Finally, since the massString variable is a string, we can use it in InexactValue.
-
+```
 $mass = InexactValue($massString);
 ```
 
@@ -80,7 +80,7 @@ $mass = InexactValue(sprintf('%.2f', random(2,3,0.01)));
 ### sprintf tips
 
 You can also randomize the number of sig figs using sprintf!
-
+```
 # random number: 2, 3, or 4
 $randomSigfigs = random(2,4,1);
 
@@ -89,3 +89,4 @@ $randomSigfigs = random(2,4,1);
 # The curly braces defined the end of the variable name.
 
 $massString = sprintf("%.${randomSigfigs}f", $massNumber);
+```
