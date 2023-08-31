@@ -22,7 +22,11 @@ Context()->flags->set(creditSigFigs=>0.25);  # 25% credit for sig figs
 ```
 The `failOnValueWrong` gives zero credit if the answer doesn't match with the exception of sig fig errors and some rounding errors.  You will always want this to be true (1) unless you are making a problem where the intention is to grade sig figs only.  i.e. the problem is _about_ correct sig figs.
 
-Next, start generating your values for your problems using the shortcut `InexactValue`.  There are two ways to use it:  text values vs number values.  I would almost always recommend entering values as text.  There are potential side-effects to entering values as numbers that are discussed on the main page, so avoid it if possible.
+Next, start generating your values for your problems using the shortcut `InexactValue`.  There are two ways to use it:  
+- string (text) values 
+- number values with explicit sig figs as a second parameter  
+
+I would almost always recommend entering values as a string.  There are potential side-effects to entering values as numbers that are discussed on the main page, so avoid it if possible.
 
 ```
 $mass = InexactValue('2.40');
