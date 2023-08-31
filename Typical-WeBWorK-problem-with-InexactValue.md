@@ -26,7 +26,7 @@ Next, start generating your values for your problems using the shortcut `Inexact
 - string (text) values 
 - number values with explicit sig figs as a second parameter  
 
-I would almost always recommend entering values as a string.  There are potential side-effects to entering values as numbers that are discussed on the main page, so avoid it if possible.
+*I would almost always recommend entering values as a string.*  There are potential side-effects to entering values as numbers that are discussed on the main page, so avoid it if possible.
 
 ```
 $mass = InexactValue('2.40');
