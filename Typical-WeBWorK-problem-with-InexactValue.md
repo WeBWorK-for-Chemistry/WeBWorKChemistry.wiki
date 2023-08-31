@@ -52,7 +52,7 @@ That's it!  The calculator answer is 0.685714... and it keeps going.  This value
 
 Everything is the same **except** how we create the InexactValue.  We're going to use the WeBWorK `random` utility and a built-in Perl function called `sprintf`.  [sprintf documentation here! ](https://perldoc.perl.org/functions/sprintf)
 
-## For a random mass:
+For a random mass:
 First, create a random value. First value is the minimum, second is the maximum, third is the smallest step between those two... 
 The following creates a random value between 2 and 3 that varies by the hundredths place. i.e. 2.00, 2.01, ... , 2.99, 3.00
 
@@ -77,7 +77,7 @@ We can condense this entire process as much as needed, sacrificing readability:
 $mass = InexactValue(sprintf('%.2f', random(2,3,0.01)));
 ```
 
-### sprintf tips
+## sprintf tips
 
 You can also randomize the number of sig figs using sprintf!
 ```
