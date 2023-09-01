@@ -1,5 +1,7 @@
 # Simple version
 
+## Setup
+
 You will need to add the "contextInexactValue.pl" macro at the very least in addition to the standard macros:
 
 ```
@@ -22,6 +24,8 @@ Context()->flags->set(creditSigFigs=>0.25);  # 25% credit for sig figs
 ```
 The `failOnValueWrong` gives zero credit if the answer doesn't match with the exception of sig fig errors and some rounding errors.  You will always want this to be true (1) unless you are making a problem where the intention is to grade sig figs only.  i.e. the problem is _about_ correct sig figs.
 
+## Variables
+
 Next, start generating your values for your problems using the shortcut `InexactValue`.  There are two ways to use it:  
 - string (text) values 
 - number values with explicit sig figs as a second parameter  
@@ -32,6 +36,9 @@ Next, start generating your values for your problems using the shortcut `Inexact
 $mass = InexactValue('2.40');
 $volume = InexactValue('3.5');
 ```
+
+## Answer and Question
+
 You can now do any type of math with these variables and significant figures will be calculated automatically.
 ```
 $density = $mass / $volume;
