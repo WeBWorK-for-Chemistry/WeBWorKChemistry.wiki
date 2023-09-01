@@ -14,4 +14,6 @@ their own repos showed this problem.  We will consider separating them when this
 
 # Writing Problems using these macros
 
+This section will contain links to other parts of the Wiki.  You can also browse them in the side menu.
+
 [Creating a problem using InexactValue](https://github.com/WeBWorK-for-Chemistry/WeBWorKChemistry/wiki/Typical-WeBWorK-problem-with-InexactValue)
