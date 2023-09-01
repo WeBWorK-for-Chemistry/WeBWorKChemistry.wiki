@@ -36,7 +36,7 @@ $volume = InexactValueWithUnits('3.5', 'mL');
 ### Units
 Units are handled by functions inside both `contextInexactValueWithUnits.pl` and `betterUnits.pl`.  They can be:
 - abbreviations
-- full names (for non-compound, 1-dimensional units only)*
+- full names (for non-compound, 1-dimensional units only, but prefixes are ok)*
 - prefixed
 - with powers (using LaTeX notation)
 - compound
