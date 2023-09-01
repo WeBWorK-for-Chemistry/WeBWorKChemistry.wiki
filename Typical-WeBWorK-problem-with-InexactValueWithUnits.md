@@ -2,6 +2,7 @@
 
 `InexactValueWithUnits` is a derived version of `InexactValue`.  There are many similarities and some differences.  It's almost better to think of `InexactValueWithUnits` as *containing* an `InexactValue` and a unit.  You can use this macro to force students to enter the units in the answer blanks along with the values.  If you don't need students to enter units, you can just use `InexactValue`.  However, this macro can still be useful for creating detailed solutions.
 
+## Setup
 You will need to add the "contextInexactValueWithUnits.pl" macro at the very least in addition to the standard macros:
 
 ```
@@ -26,6 +27,8 @@ Context()->flags->set(creditSigFigs=>0.25);  # 25% credit for sig figs (default 
 Context()->flags->set(creditUnits=>0.25);    # 25% credit for units (default is 25%)
 ```
 
+## Variables for problem 
+
 Next, start generating your values for your problems using the shortcut `InexactValueWithUnits`.  While there are two ways to use it, this page will only describe one way (the easiest, least problematic way).  The first parameter is always the value.  The second parameter is the unit.
 ```
 $mass = InexactValueWithUnits('2.40', 'g');
@@ -35,7 +38,27 @@ $volume = InexactValueWithUnits('3.5', 'mL');
 
 See the section on Units below for more details on what can go in the second parameter.
 
-## Units
+## Answer and Problem Question
+
+You can do math with `InexactValueWithUnits`, too!  To get the density, simply divide the two variables:
+```
+$density = $mass / $volume;
+```
+Now, we can write the PGML question:
+
+```
+BEGIN_PGML
+
+Determine the density of an unknown liquid that has a mass of [$mass] and a volume of [$volume].
+
+[______]{$density}
+
+Enter the value with the appropriate number of significant figures and **units**.
+
+END_PGML
+```
+
+# Units
 Units are handled by functions inside both `contextInexactValueWithUnits.pl` and `betterUnits.pl`.  They can be:
 - abbreviations
 - full names (for non-compound, 1-dimensional units only, but prefixes are ok)*
