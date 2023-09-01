@@ -1,4 +1,4 @@
-### Simple Version
+# Simple Version
 
 `InexactValueWithUnits` is a derived version of `InexactValue`.  There are many similarities and some differences.  It's almost better to think of `InexactValueWithUnits` as *containing* an `InexactValue` and a unit.  You can use this macro to force students to enter the units in the answer blanks along with the values.  If you don't need students to enter units, you can just use `InexactValue`.  However, this macro can still be useful for creating detailed solutions.
 
@@ -33,7 +33,9 @@ $volume = InexactValueWithUnits('3.5', 'mL');
 ```
 **You can make this problem algorithmic by following the example on [this wiki page.](https://github.com/WeBWorK-for-Chemistry/WeBWorKChemistry/wiki/Typical-WeBWorK-problem-with-InexactValue)**
 
-### Units
+See the section on Units below for more details on what can go in the second parameter.
+
+## Units
 Units are handled by functions inside both `contextInexactValueWithUnits.pl` and `betterUnits.pl`.  They can be:
 - abbreviations
 - full names (for non-compound, 1-dimensional units only, but prefixes are ok)*
