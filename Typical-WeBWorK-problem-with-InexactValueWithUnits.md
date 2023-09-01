@@ -43,7 +43,7 @@ Units are handled by functions inside both `contextInexactValueWithUnits.pl` and
     - with spaces
     - with explicit * or / symbols
 
-* If a full name doesn't work, please submit a pull request and modify 'betterUnits.pl' as needed.
+*If a full name doesn't work, please submit a pull request and modify 'betterUnits.pl' as needed.
 
 This is true both for writing the problems and for the students entering answers in the blanks.
 
