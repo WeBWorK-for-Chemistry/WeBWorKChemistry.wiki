@@ -87,14 +87,15 @@ $mass = InexactValue(sprintf('%.2f', random(2,3,0.01)));
 
 ```
 # random number: 2, 3, or 4
-$randomSigfigs = random(2,4,1);
+$randomDecimals = random(2,4,1);
 
 # Notice below, we switched from using single quotes to double quotes.  Double quotes allows string interpolation, 
 # meaning we can put variables inside the string. The dollar sign defines the beginning of the variable. 
 # The curly braces defined the end of the variable name.
 
-$massString = sprintf("%.${randomSigfigs}f", $massNumber);
+$massString = sprintf("%.${randomDecimals}f", $massNumber);
 ```
+Please, remember that we are randomizing the number of decimal places, **not** the number of sig figs.  There will be one extra sig fig in this particular case since the value is going to be '2 point something'...
 
 ### Scientific notation
 
