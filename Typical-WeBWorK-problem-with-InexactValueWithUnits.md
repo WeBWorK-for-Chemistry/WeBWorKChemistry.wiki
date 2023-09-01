@@ -1,4 +1,46 @@
 ### Simple Version
 
-`InexactValueWithUnits` is a derived version of `InexactValue`.  There are many similarities and some differences.  It's almost better to think of `InexactValueWithUnits` as *containing* an `InexactValue` and a unit.
+`InexactValueWithUnits` is a derived version of `InexactValue`.  There are many similarities and some differences.  It's almost better to think of `InexactValueWithUnits` as *containing* an `InexactValue` and a unit.  You can use this macro to force students to enter the units in the answer blanks along with the values.  If you don't need students to enter units, you can just use `InexactValue`.  However, this macro can still be useful for creating detailed solutions.
+
+You will need to add the "contextInexactValueWithUnits.pl" macro at the very least in addition to the standard macros:
+
+```
+DOCUMENT();
+
+loadMacros(
+"PGstandard.pl",
+"MathObjects.pl",
+"PGML.pl",
+"contextInexactValue.pl",
+"contextInexactValueWithUnits.pl"
+);
+```
+Older versions also need the `contextInexactValue.pl` macro.  It won't be needed for current versions, but it doesn't hurt.
+
+Start with declaring the InexactValueWithUnits context.  You can follow up with several options that determine how the problem will be graded.  These are similar to InexactValue with a few additions.  If you don't need anything different from the defaults, then you don't need to make these flag set calls!  
+```
+Context("InexactValueWithUnits");
+Context()->flags->set(failOnValueWrong=>1);  # must have value correct (ignore all other credit options and make 0% credit)
+Context()->flags->set(creditValue=>0.50);    # 50% credit for correct answer (default is 50%)
+Context()->flags->set(creditSigFigs=>0.25);  # 25% credit for sig figs (default is 25%)
+Context()->flags->set(creditUnits=>0.25);    # 25% credit for units (default is 25%)
+```
+
+Next, start generating your values for your problems using the shortcut `InexactValueWithUnits`.  While there are two ways to use it, this page will only describe one way (the easiest, least problematic way).  The first parameter is always the value.  The second parameter is the unit.
+```
+$mass = InexactValueWithUnits('2.40', 'g');
+$volume = InexactValueWithUnits('3.5', 'mL');
+```
+**You can make this problem algorithmic by following the example on [this wiki page.](https://github.com/WeBWorK-for-Chemistry/WeBWorKChemistry/wiki/Typical-WeBWorK-problem-with-InexactValue)**
+
+### Units
+Units are handled by functions inside both `contextInexactValueWithUnits.pl` and `betterUnits.pl`.  They can be:
+- abbreviations
+- full names
+- prefixed
+- compound
+    - with spaces
+    - with explicit * or / symbols
+
+This is true both for writing the problems and for the students entering answers in the blanks.
 
