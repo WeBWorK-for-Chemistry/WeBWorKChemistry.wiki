@@ -36,11 +36,16 @@ $volume = InexactValueWithUnits('3.5', 'mL');
 ### Units
 Units are handled by functions inside both `contextInexactValueWithUnits.pl` and `betterUnits.pl`.  They can be:
 - abbreviations
-- full names
+- full names (for non-compound, 1-dimensional units only)*
 - prefixed
+- with powers (using LaTeX notation)
 - compound
     - with spaces
     - with explicit * or / symbols
 
+* If a full name doesn't work, please submit a pull request and modify 'betterUnits.pl' as needed.
+
 This is true both for writing the problems and for the students entering answers in the blanks.
+
+For example, the fundamental units making a Joule would be written `kg m^2 / s^2` or `kg*m^2/s^2` or `kg m^2 s^-2`.  
 
