@@ -27,7 +27,7 @@ Context()->flags->set(creditSigFigs=>0.25);  # 25% credit for sig figs (default 
 Context()->flags->set(creditUnits=>0.25);    # 25% credit for units (default is 25%)
 ```
 
-## Variables for problem 
+## Variables
 
 Next, start generating your values for your problems using the shortcut `InexactValueWithUnits`.  While there are two ways to use it, this page will only describe one way (the easiest, least problematic way).  The first parameter is always the value.  The second parameter is the unit.
 ```
@@ -38,7 +38,7 @@ $volume = InexactValueWithUnits('3.5', 'mL');
 
 See the section on Units below for more details on what can go in the second parameter.
 
-## Answer and Problem Question
+## Answer and PGML Question
 
 You can do math with `InexactValueWithUnits`, too!  To get the density, simply divide the two variables:
 ```
