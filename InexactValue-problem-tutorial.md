@@ -37,7 +37,7 @@ $mass = InexactValue('2.40');
 $volume = InexactValue('3.5');
 ```
 
-## Answer and Problem Question
+## Answer and PGML Question
 
 You can now do any type of math with these variables and significant figures will be calculated automatically.
 ```
