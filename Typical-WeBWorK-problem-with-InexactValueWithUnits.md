@@ -47,5 +47,5 @@ Units are handled by functions inside both `contextInexactValueWithUnits.pl` and
 
 This is true both for writing the problems and for the students entering answers in the blanks.
 
-For example, the fundamental units making a Joule would be written `kg m^2 / s^2` or `kg*m^2/s^2` or `kg m^2 s^-2`.  
+For example, the fundamental units making a Joule would be written `kg m^2 / s^2` or `kg*m^2/s^2` or `kg m^2 s^-2`.  In the above example, `mL` could be replaced with `milliliters` and `g` with `grams`.  
 
