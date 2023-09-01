@@ -64,13 +64,13 @@ The following creates a random value between 2 and 3 that varies by the hundredt
 $massNumber = random(2, 3, 0.01);
 ```
 
-Next, since massNumber is a number, not a string, it will output 2.00 as 2 only.  This is bad.  Let's force it to output those extra places.
+Next, since `$massNumber` is a number, not a string, it will output 2.00 as 2 only.  This is bad.  Let's force it to output those extra places.
 `sprintf` is used for that. `%.2f` means output a fixed decimal number with 2 decimal places.
 ```
 $massString = sprintf('%.2f', $massNumber);
 ```
 
-Finally, since the massString variable is a string, we can use it in InexactValue.
+Finally, since the `$massString` variable is a string, we can use it in InexactValue.
 ```
 $mass = InexactValue($massString);
 ```
@@ -83,7 +83,8 @@ $mass = InexactValue(sprintf('%.2f', random(2,3,0.01)));
 
 ## sprintf tips
 
-You can also randomize the number of sig figs using sprintf!
+### Randomize the number of sig figs
+
 ```
 # random number: 2, 3, or 4
 $randomSigfigs = random(2,4,1);
@@ -94,3 +95,23 @@ $randomSigfigs = random(2,4,1);
 
 $massString = sprintf("%.${randomSigfigs}f", $massNumber);
 ```
+
+### Scientific notation
+
+Switch from using `f` to `e`
+```
+$sciText = sprintf('%.3e', 234567);
+```
+`$sciText` will contain the string: `2.346e+05`.  The number of zeros in the exponent and whether the plus sign shows depends on the system where Perl is installed, but `InexactValue` will understand it in many formats.
+
+### Whole numbers with trailing zeros
+
+This is slightly tricky.  If you want to generate a random number that has trailing zeros in the whole number position like `25000` and have those zeros be significant, it's probably better to generate scientific notation.  However, if you need them in decimal form for display purposes, you can do the following:
+```
+# generate random number: 24000, 25000, ...., 38000, 39000
+$randomNumber = random(24000, 39000, 1000);
+
+# force a string in decimal format with a trailing decimal place
+$wholeNumberString = sprintf('%0f', $randomNumber) . '.';
+```
+Notice the appending of a decimal point *after* the `sprintf` function.  This would actually work without using the `sprintf` function, too.  I have included it just in case.  
