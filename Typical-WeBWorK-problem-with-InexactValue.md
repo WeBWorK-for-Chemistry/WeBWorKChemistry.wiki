@@ -111,7 +111,7 @@ This is slightly tricky.  If you want to generate a random number that has trail
 # generate random number: 24000, 25000, ...., 38000, 39000
 $randomNumber = random(24000, 39000, 1000);
 
-# force a string in decimal format with a trailing decimal place
+# force a string in decimal format with a trailing decimal point
 $wholeNumberString = sprintf('%0f', $randomNumber) . '.';
 ```
 Notice the appending of a decimal point *after* the `sprintf` function.  This would actually work without using the `sprintf` function, too.  I have included it just in case.  
