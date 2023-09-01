@@ -44,7 +44,7 @@ You can do math with `InexactValueWithUnits`, too!  To get the density, simply d
 ```
 $density = $mass / $volume;
 ```
-Now, we can write the PGML question:
+Now, we can write the PGML question.  Notice how there are no units in the question, nor appended after the answer blank.
 
 ```
 BEGIN_PGML
@@ -57,6 +57,7 @@ Enter the value with the appropriate number of significant figures and **units**
 
 END_PGML
 ```
+The units will be displayed in plain text or in LaTeX format depending on what you are requesting from WeBWorK.  If you find the units look ugly in plain text mode (often the case for compound units), you can display them in LaTeX using the an extra set of square braces and backticks: ``[`[$mass]`]`` 
 
 # Units
 Units are handled by functions inside both `contextInexactValueWithUnits.pl` and `betterUnits.pl`.  They can be:
